@@ -3,8 +3,8 @@
 
 set -e
 
-# 1. 修改默认后台 IP 为 192.168.1.252
-sed -i 's/192.168.1.1/192.168.1.252/g' package/base-files/files/bin/config_generate
+# 1. 修改默认后台 IP 为 192.168.1.2
+sed -i 's/192.168.1.1/192.168.1.2/g' package/base-files/files/bin/config_generate
 
 # 2. 修改主机名为 LEDE-Bypass
 sed -i 's/OpenWrt/LEDE-Bypass/g' package/base-files/files/bin/config_generate

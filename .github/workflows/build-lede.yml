@@ -13,7 +13,8 @@ on:
 jobs:
   build:
     runs-on: ubuntu-22.04
-
+    permissions:
+      contents: write
     steps:
       - name: Checkout customization repo
         uses: actions/checkout@v4
@@ -77,3 +78,12 @@ jobs:
             openwrt/bin/targets/x86/64/*.img.gz
             openwrt/bin/targets/x86/64/sha256sums
           retention-days: 30
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: lede-bypass-${{ github.run_number }}
+          name: LEDE 旁路由 ESXi x86_64 (#${{ github.run_number }})
+          files: |
+            openwrt/bin/targets/x86/64/*.vmdk
+            openwrt/bin/targets/x86/64/*.img.gz
+            openwrt/bin/targets/x86/64/sha256sums

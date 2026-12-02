@@ -15,6 +15,7 @@ jobs:
     runs-on: ubuntu-22.04
     permissions:
       contents: write
+
     steps:
       - name: Checkout customization repo
         uses: actions/checkout@v4
@@ -78,6 +79,7 @@ jobs:
             openwrt/bin/targets/x86/64/*.img.gz
             openwrt/bin/targets/x86/64/sha256sums
           retention-days: 30
+
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:

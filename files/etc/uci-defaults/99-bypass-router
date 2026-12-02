@@ -4,7 +4,7 @@
 
 # 1. LAN 口静态 IP、子网掩码、主路由网关与 DNS
 uci set network.lan.proto='static'
-uci set network.lan.ipaddr='192.168.1.252'
+uci set network.lan.ipaddr='192.168.1.2'
 uci set network.lan.netmask='255.255.255.0'
 uci set network.lan.gateway='192.168.1.253'
 uci -q delete network.lan.dns
